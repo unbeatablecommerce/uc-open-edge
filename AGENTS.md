@@ -19,8 +19,11 @@
 
 ## Git Safety
 
-- Never stage, commit, push, publish, or deploy unless the user explicitly authorizes it. Carry out already-authorized steps without repeated permission requests; honor any requested review hold and workflow-owned publication boundary.
-- Use a normal feature branch for changes; do not edit `main` directly. Preserve unrelated local edits and existing artifacts, and never bypass branch protection, required checks, reviews, or release gates.
+- Project authorization covers routine in-scope inspection, dependency preparation, validation and fixes without repeated conversational confirmation, subject to tool permissions. When delivery through PRs and merging is authorized, continue through task-owned commits, pushes, PR updates, CI and authorized merges after required reviews/checks pass. Honor implementation-only, review-only, draft-only and no-merge limits and workflow-owned publication boundaries.
+- Prefer a dedicated feature branch and isolated Git worktree per concurrent project, created automatically from the appropriate current remote base. Prefer native agent worktree management. Continue existing PR branches; never switch another project's checkout or overwrite, stash, reset, clean or discard its changes. Use `codex/<project-key>` with a stable task identifier/slug, and record checkout, branch and PR association locally.
+- Inspect active tasks, PRs and worktrees before overlapping implementation. Coordinate meaningful schema, contract, dependency and infrastructure conflicts while allowing independent modules to proceed. Isolate test ports, containers, databases, cache namespaces, fixtures, temporary/build outputs and background processes. Never run destructive tests against shared or production databases or copy production secrets indiscriminately.
+- Never edit or push directly to protected default branches or bypass branch protection, required checks, reviews, release or migration gates. Preserve unrelated changes and artifacts. Ask for destructive or materially out-of-scope decisions, force pushes, discarding work, credential/security changes, costs and unexpected breaking changes. Respect denied approvals and sandbox restrictions.
+- Remove only task-owned, clean, inactive worktrees after all changes are safely retained and applicable delivery is verified. Prefer native archive for native-managed worktrees. Never automatically delete unrelated branches, worktrees, stashes or unmerged work; stop only owned resources.
 
 ## Secret-Safe Builds
 
